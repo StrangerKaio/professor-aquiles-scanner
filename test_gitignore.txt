@@ -1,0 +1,4 @@
+# Lembrete: nao comitar o .env!
+# .env
+
+outro_arquivo.txt

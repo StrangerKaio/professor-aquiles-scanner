@@ -1,0 +1,13 @@
+.venv/
+.env*
+!.env.example
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+# Arquivos temporários de editores de texto
+*.swp
+*.swo
+*~
+*.bak
+*.save
