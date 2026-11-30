@@ -4,6 +4,7 @@ import argparse
 from aquiles.checks.gitignore import verificar_gitignore
 from aquiles.checks.env_diff import compara_envs
 from aquiles.checks.pattern_scan import varrer_padroes
+from aquiles.checks.entropy_scan import varrer_entropia
 
 VERDE, VERMELHO, AMARELO, RESET = "\033[92m", "\033[91m", "\033[93m", "\033[0m"
 
@@ -55,6 +56,17 @@ def main():
             print(f"      -> {v['tipo']} em {v['arquivo']} (linha {v['linha']})")
         erros_encontrados = True
 
+        print("\n4. Analisando entropia (buscando segredos desconhecidos)...")
+    altas_entropias = varrer_entropia(caminho)
+    
+    if not altas_entropias:
+        print(f"   {VERDE}[OK] Nenhuma string com entropia suspeita.{RESET}")
+    else:
+        print(f"   {AMARELO}[AVISO] Encontradas {len(altas_entropias)} string(s) com alta entropia!{RESET}")
+        for a in altas_entropias:
+            print(f"      -> Nota {a['nota']}: '{a['trecho']}' em {a['arquivo']} (linha {a['linha']})")
+        erros_encontrados = True
+    
     print(f"\n{AMARELO}=== FIM DA VARREDURA ==={RESET}")
     
 

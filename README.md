@@ -6,6 +6,7 @@ Uma ferramenta CLI (Command Line Interface) em Python para ajudar desenvolvedore
 1. **Checagem de .gitignore:** Verifica se o arquivo `.env` está sendo ignorado.
 2. **Comparação de Variáveis:** Compara o `.env` real com o `.env.example` para avisar sobre chaves faltando ou sobrando.
 3. **Varredura de Padrões (Regex):** Escaneia os arquivos do projeto em busca de chaves de API vazadas (Google, OpenAI, Anthropic, AWS, Stripe, etc).
+4. **Detecção por Entropia (Shannon):** Utiliza a Teoria da Informação para encontrar chaves desconhecidas e tokens aleatórios baseando-se no caos matemático do texto.
 
 ## Como rodar
 1. Clone o repositório.
